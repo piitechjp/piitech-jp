@@ -1,0 +1,3 @@
+# workers.dev のアドレスは検索に載せない（独自ドメインには当たらない）
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,6 @@
+dist/
+.astro/
+.cloudflare/
+test-results/
+playwright-report/
+package-lock.json

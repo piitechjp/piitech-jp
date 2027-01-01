@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	/** 省くと社名だけになる（トップページ用） */
+	title?: string;
+}
+
+const siteName = '株式会社ぴいてっく';
+const { title } = Astro.props;
+// ビルド時の pathname は /index.html や /contact.html になるので、公開する URL の形に直す
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(path, Astro.site);
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title ? `${title} | ${siteName}` : siteName}</title>
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" href="/favicon.ico" />
+	</head>
+	<body class="flex min-h-screen flex-col font-sans text-black">
+		<main class="flex grow flex-col items-center justify-center gap-4 p-4 text-center">
+			<slot />
+		</main>
+		<footer class="p-4 text-center text-sm">© {siteName}</footer>
+	</body>
+</html>
