@@ -25,23 +25,27 @@ test('存在しない URL は404ページになる', async ({ page }) => {
 });
 
 test('サイト内のリンクが切れていない', async ({ page, baseURL }) => {
-	const queue = [...pages.map(({ path }) => path), '/does-not-exist'];
-	const seen = new Set(queue);
-	const broken: string[] = [];
-
-	for (const path of queue) {
-		const response = await page.goto(path);
-		if (path !== '/does-not-exist' && !response?.ok()) broken.push(path);
-
+	const queue = new Set(pages.map(({ path }) => path));
+	const queueLinks = async () => {
 		const links = await page
 			.locator('a[href]')
 			.evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
 		for (const link of links) {
 			const { origin, pathname } = new URL(link);
-			if (origin !== baseURL || seen.has(pathname)) continue;
-			seen.add(pathname);
-			queue.push(pathname);
+			if (origin === baseURL) queue.add(pathname);
 		}
+	};
+
+	// 404ページは404を返すのが正しいので、中のリンクだけを調べる
+	await page.goto('/does-not-exist');
+	await queueLinks();
+
+	const broken: string[] = [];
+	// Set は走査中に足した要素も順に回る
+	for (const path of queue) {
+		const response = await page.goto(path);
+		if (!response?.ok()) broken.push(path);
+		await queueLinks();
 	}
 
 	expect(broken).toEqual([]);

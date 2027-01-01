@@ -11,13 +11,13 @@ npm ci
 npm run dev
 ```
 
-| コマンド         | 内容                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| `npm run format` | コードを整形する                                                                        |
-| `npm run lint`   | 整形の確認と ESLint                                                                     |
-| `npm run check`  | 型チェック                                                                              |
-| `npm run build`  | `dist/` に書き出す                                                                      |
-| `npm test`       | `dist/` を配信して Playwright で確かめる（初回は `npx playwright install chromium` も） |
+| コマンド         | 内容                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run format` | コードを整形する                                                                                                         |
+| `npm run lint`   | 整形の確認と ESLint                                                                                                      |
+| `npm run check`  | 型チェック                                                                                                               |
+| `npm run build`  | `dist/` に書き出す                                                                                                       |
+| `npm test`       | `dist/` を配信して Playwright で確かめる。先に `npm run build` で作り直す（初回は `npx playwright install chromium` も） |
 
 ## 公開
 
