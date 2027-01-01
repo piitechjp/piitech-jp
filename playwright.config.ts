@@ -12,7 +12,8 @@ export default defineConfig({
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 	// ビルド済みの dist を配信する。先に npm run build が要る
 	webServer: {
-		command: `npm run preview -- --port ${port}`,
+		// AI のツールから実行すると Astro は裏で起動してすぐ終わる。--ignore-lock で前面に留める
+		command: `npm run preview -- --port ${port} --ignore-lock`,
 		url: baseURL,
 		reuseExistingServer: false
 	}
