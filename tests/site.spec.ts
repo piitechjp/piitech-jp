@@ -167,9 +167,11 @@ test('ボタンは、マウスを乗せてもキーボードで選んでも色�
 
 	await page.mouse.move(0, 0);
 	await expect(button).not.toHaveCSS('background-color', brand);
+	await expect(arrow).not.toHaveCSS('translate', '4px');
 	await page.keyboard.press('Tab');
 	await button.focus();
 	await expect(button).toHaveCSS('background-color', brand);
+	await expect(arrow).toHaveCSS('translate', '4px');
 	await expect(button).toHaveCSS('outline-style', 'solid');
 });
 
