@@ -28,3 +28,5 @@ Cloudflare の Git 連携（Workers Builds）で公開します。設定は `clo
 | ビルド             | `npx cf build`             |
 | 公開（main）       | `npx cf deploy --prebuilt` |
 | プレビュー（ほか） | `npx cf previews deploy`   |
+
+構築中は https://piitech-jp.piitech.workers.dev/ で確かめます。今のサイトと検索で重ならないように、`workers.dev` のアドレスはプレビューも含めて `public/_headers` で検索から外しています。
