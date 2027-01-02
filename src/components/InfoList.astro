@@ -9,10 +9,10 @@ const { compact = false } = Astro.props;
 
 <dl
 	class:list={[
-		'border-t border-line *:grid *:border-b *:border-line [&_dt]:font-bold',
+		'border-t border-line *:flex *:border-b *:border-line [&_dt]:shrink-0 [&_dt]:font-bold',
 		compact
-			? '*:grid-cols-[5.25rem_1fr] *:gap-3 *:px-1 *:py-4 md:*:grid-cols-[7.5rem_1fr] md:*:gap-5'
-			: '*:gap-1 *:px-2 *:py-5 md:*:grid-cols-[12.5rem_1fr] md:*:gap-5'
+			? '*:gap-3 *:px-1 *:py-4 md:*:gap-5 [&_dt]:w-20 md:[&_dt]:w-32'
+			: '*:flex-col *:gap-1 *:px-2 *:py-5 md:*:flex-row md:*:gap-5 md:[&_dt]:w-48'
 	]}
 >
 	<slot />

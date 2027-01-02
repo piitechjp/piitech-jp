@@ -102,8 +102,8 @@ const history = [
 	<Section label="Philosophy" title="企業理念" id="philosophy" shaded>
 		<ul class="divide-y divide-line border-y border-line">
 			{philosophy.map(({ title, description }) => (
-				<li class="grid items-center gap-3 py-6.5 md:grid-cols-[1fr_1.2fr] md:gap-14 md:py-8.5">
-					<h3 class="text-[1.6875rem] text-brand lg:text-[2.125rem]">{title}</h3>
+				<li class="space-y-3 py-6 md:flex md:items-center md:gap-14 md:space-y-0 md:py-8">
+					<h3 class="shrink-0 text-2xl text-brand md:w-3/7 lg:text-3xl">{title}</h3>
 					<p>{description}</p>
 				</li>
 			))}
@@ -111,7 +111,7 @@ const history = [
 	</Section>
 
 	<Section label="Message" title="代表挨拶" id="message">
-		<div class="grid gap-13 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-16">
+		<div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
 			<div class="space-y-4">
 				<p>
 					2024年に個人事業として仕事を始め、2026年11月に法人化しました。お客さまに安心してお取引いただき、責任を持って長くお付き合いできる体制を整えるためです。
@@ -129,8 +129,8 @@ const history = [
 					{company.name} {company.representative}
 				</p>
 			</div>
-			<div class="grid grid-cols-[6rem_1fr] items-start gap-5 border-t border-line pt-9 md:grid-cols-[10rem_1fr] md:items-center md:gap-9 lg:grid-cols-1 lg:justify-items-center lg:gap-5 lg:rounded-lg lg:border-0 lg:bg-surface lg:p-7">
-				<Image src={portrait} alt="栗原 誠のイラスト" class="w-full rounded-full lg:w-40" />
+			<div class="flex items-start gap-5 border-t border-line pt-9 md:items-center md:gap-9 lg:w-80 lg:shrink-0 lg:flex-col lg:gap-5 lg:rounded-lg lg:border-0 lg:bg-surface lg:p-7">
+				<Image src={portrait} alt="栗原 誠のイラスト" class="w-24 shrink-0 rounded-full md:w-40" />
 				<div>
 					<h3 class="text-xl">代表プロフィール</h3>
 					<p>
@@ -143,9 +143,9 @@ const history = [
 									href={href}
 									target="_blank"
 									rel="noopener"
-									class="pressable inline-flex min-h-11 items-center gap-2 rounded border border-line bg-white px-3 text-[0.9375rem] font-bold hover:border-brand hover:bg-tint focus-visible:border-brand focus-visible:bg-tint active:border-brand active:bg-tint md:px-4"
+									class="pressable inline-flex min-h-11 items-center gap-2 rounded border border-line bg-white px-3 text-sm font-bold hover:border-brand hover:bg-tint focus-visible:border-brand focus-visible:bg-tint active:border-brand active:bg-tint md:px-4"
 								>
-									<Image src={icon} alt="" class="size-5.5" />
+									<Image src={icon} alt="" class="size-5" />
 									{name}
 								</a>
 							</li>
@@ -157,10 +157,10 @@ const history = [
 	</Section>
 
 	<Section label="History" title="沿革" id="history" shaded>
-		<ol class="space-y-7.5 px-2">
+		<ol class="space-y-8 px-2">
 			{history.map(({ date, dateTime, event }) => (
-				<li class="grid gap-1 md:grid-cols-[12.5rem_1fr] md:gap-5">
-					<time datetime={dateTime} class="font-bold text-brand-text">
+				<li class="flex flex-col gap-1 md:flex-row md:gap-5">
+					<time datetime={dateTime} class="shrink-0 font-bold text-brand-text md:w-48">
 						{date}
 					</time>
 					<p>{event}</p>

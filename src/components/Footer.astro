@@ -19,10 +19,10 @@ const links = [
 ---
 
 {showContact && (
-	<section class="bg-brand py-13 text-white md:py-18">
+	<section class="bg-brand py-12 text-white md:py-16">
 		<div class="container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
 			<div>
-				<h2 class="text-[1.875rem]">お問い合わせ</h2>
+				<h2 class="text-3xl">お問い合わせ</h2>
 				<p class="mt-2 text-lg font-bold">
 					お仕事のご相談や会社へのお問い合わせは、フォームからお送りください。
 				</p>
@@ -36,15 +36,15 @@ const links = [
 	</section>
 )}
 
-<footer class="pt-14 pb-7 text-[0.9375rem]">
+<footer class="pt-14 pb-7 text-sm">
 	<div class="container">
 		<div class="flex flex-col justify-between gap-6 md:flex-row md:gap-10">
 			<div class="shrink-0">
-				<Image src={logo} alt="" class="mb-3.5 h-[2.125rem] w-auto" />
+				<Image src={logo} alt="" class="mb-3.5 h-8 w-auto" />
 				<p>{siteName}</p>
 			</div>
 			<nav aria-label="フッターメニュー">
-				<ul class="grid grid-cols-[auto_auto] gap-x-6 gap-y-1 lg:grid-cols-[repeat(4,auto)] lg:gap-x-11">
+				<ul class="grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-4 lg:gap-x-10">
 					{links.map(({ name, href }) => (
 						<li>
 							<a href={href} class="inline-block py-1 hover:underline">

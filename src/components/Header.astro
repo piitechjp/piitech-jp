@@ -5,14 +5,9 @@ import { mainLinks, siteName } from '../data/site';
 ---
 
 <header class="relative z-20 bg-white">
-	<div class="container flex min-h-16 items-center justify-between md:min-h-21">
+	<div class="container flex min-h-16 items-center justify-between md:min-h-20">
 		<a href="/" class="shrink-0">
-			<Image
-				src={logo}
-				alt={siteName}
-				loading="eager"
-				class="h-[1.875rem] w-auto lg:h-[2.375rem]"
-			/>
+			<Image src={logo} alt={siteName} loading="eager" class="h-8 w-auto lg:h-10" />
 		</a>
 		<nav aria-label="メインメニュー">
 			<button
@@ -37,7 +32,7 @@ import { mainLinks, siteName } from '../data/site';
 			</button>
 			<ul
 				id="menu"
-				class="absolute inset-x-0 top-full hidden border-y border-line bg-white px-5 py-2 font-bold shadow-lg max-md:data-open:block md:static md:flex md:items-center md:gap-4 md:border-0 md:p-0 md:text-[0.9375rem] md:shadow-none lg:gap-7"
+				class="absolute inset-x-0 top-full hidden border-y border-line bg-white px-5 py-2 font-bold shadow-lg max-md:data-open:block md:static md:flex md:items-center md:gap-4 md:border-0 md:p-0 md:shadow-none lg:gap-7"
 			>
 				{mainLinks.map(({ name, href }) => (
 					<li>
@@ -46,7 +41,7 @@ import { mainLinks, siteName } from '../data/site';
 							class:list={[
 								'block py-3 hover:underline',
 								href === '/contact' &&
-									'md:pressable md:rounded-md md:bg-brand md:hover:bg-brand-text md:hover:no-underline md:focus-visible:bg-brand-text md:active:bg-brand-text md:px-5 md:py-2.5 md:text-[1.0625rem] md:text-white'
+									'md:pressable md:rounded-md md:bg-brand md:hover:bg-brand-text md:hover:no-underline md:focus-visible:bg-brand-text md:active:bg-brand-text md:px-5 md:py-2.5 md:text-lg md:text-white'
 							]}
 						>
 							{name}

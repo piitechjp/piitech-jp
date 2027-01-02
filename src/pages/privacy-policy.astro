@@ -9,7 +9,7 @@ import Layout from '../layouts/Layout.astro';
 	description="株式会社ぴいてっくの個人情報の取り扱いについてのページです。"
 >
 	<PageHero label="Privacy Policy" title="プライバシーポリシー" />
-	<div class="container max-w-210 py-15 md:py-24 [&_a]:text-brand-text [&_a]:underline [&_h2]:mt-11 [&_h2]:mb-3 [&_h2]:text-[1.375rem] [&_p+p]:mt-3">
+	<div class="container max-w-4xl py-16 md:py-24 [&_a]:text-brand-text [&_a]:underline [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_p+p]:mt-3">
 		<p>
 			{company.name}
 			（以下「当社」）は、お預かりする個人情報の重要性を認識し、個人情報の保護に関する法律などの法令を守って、次のとおり個人情報を取り扱います。
@@ -61,18 +61,26 @@ import Layout from '../layouts/Layout.astro';
 		</p>
 
 		<h2>事業者の情報と相談窓口</h2>
-		<dl class="grid grid-cols-[6rem_1fr] gap-y-2 [&_dt]:font-bold">
-			<dt>事業者</dt>
-			<dd>{company.name}</dd>
-			<dt>代表者</dt>
-			<dd>{company.representative}</dd>
-			<dt>所在地</dt>
-			<dd>{company.address}（詳しい所在地は、お問い合わせいただければ遅滞なくお答えします）</dd>
-			<dt>相談窓口</dt>
-			<dd>
-				個人情報の取り扱いについてのご質問や苦情は、<a href="/contact">お問い合わせフォーム</a>
-				で受け付けます。
-			</dd>
+		<dl class="space-y-2 *:flex [&_dt]:w-24 [&_dt]:shrink-0 [&_dt]:font-bold">
+			<div>
+				<dt>事業者</dt>
+				<dd>{company.name}</dd>
+			</div>
+			<div>
+				<dt>代表者</dt>
+				<dd>{company.representative}</dd>
+			</div>
+			<div>
+				<dt>所在地</dt>
+				<dd>{company.address}（詳しい所在地は、お問い合わせいただければ遅滞なくお答えします）</dd>
+			</div>
+			<div>
+				<dt>相談窓口</dt>
+				<dd>
+					個人情報の取り扱いについてのご質問や苦情は、<a href="/contact">お問い合わせフォーム</a>
+					で受け付けます。
+				</dd>
+			</div>
 		</dl>
 
 		<h2>免責事項</h2>

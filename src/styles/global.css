@@ -32,8 +32,8 @@
 
 @utility container {
 	margin-inline: auto;
-	max-width: 72.5rem;
-	padding-inline: 1.25rem;
+	max-width: var(--container-6xl);
+	padding-inline: --spacing(5);
 }
 
 @utility bg-gradient-brand {

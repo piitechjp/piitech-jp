@@ -14,10 +14,10 @@ const { label, title, background = defaultBackground } = Astro.props;
 
 <div class="relative isolate bg-gradient-brand text-white text-shadow-hero">
 	<HeroBackground src={background} />
-	<div class="container py-12 md:py-18">
-		<p class="text-[0.9375rem] font-bold" lang="en">
+	<div class="container py-12 md:py-16">
+		<p class="font-bold" lang="en">
 			{label}
 		</p>
-		<h1 class="text-3xl md:text-[2.5rem]">{title}</h1>
+		<h1 class="text-3xl leading-snug md:text-4xl md:leading-snug">{title}</h1>
 	</div>
 </div>
