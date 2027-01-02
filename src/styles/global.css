@@ -47,6 +47,11 @@
 	);
 }
 
+/* ボタンの反応。動きを減らす設定の端末では、色だけを変える */
+@utility pressable {
+	@apply transition duration-200 motion-safe:active:scale-95;
+}
+
 @layer base {
 	h1,
 	h2,

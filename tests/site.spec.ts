@@ -129,7 +129,13 @@ for (const { name, size } of [
 		await mockScreenshots(page, size);
 		await page.goto('/works');
 
-		await expect(page.locator('[data-screenshot]').first()).toBeHidden();
+		const image = page.locator('[data-screenshot]').first();
+		await expect(image).toBeHidden();
+		const fallback = image.locator('xpath=..').locator('img:not([data-screenshot])');
+		await expect(fallback).toBeVisible();
+		await expect
+			.poll(() => fallback.evaluate((img: HTMLImageElement) => img.naturalWidth))
+			.toBeGreaterThan(0);
 	});
 }
 
@@ -146,6 +152,37 @@ test('スマホでは、ボタンがどのページでも中央にそろう', as
 		expect(offsets.length).toBeGreaterThan(0);
 		expect(Math.max(...offsets)).toBeLessThan(1);
 	}
+});
+
+test('ボタンは、マウスを乗せてもキーボードで選んでも色が変わり、矢印が動く', async ({ page }) => {
+	const button = page.getByRole('link', { name: '代表挨拶を読む' });
+	const arrow = button.locator('[aria-hidden]');
+	const brand = 'rgb(41, 173, 143)';
+
+	await page.goto('/');
+	await expect(button).not.toHaveCSS('background-color', brand);
+	await button.hover();
+	await expect(button).toHaveCSS('background-color', brand);
+	await expect(arrow).toHaveCSS('translate', '4px');
+
+	await page.mouse.move(0, 0);
+	await expect(button).not.toHaveCSS('background-color', brand);
+	await page.keyboard.press('Tab');
+	await button.focus();
+	await expect(button).toHaveCSS('background-color', brand);
+	await expect(button).toHaveCSS('outline-style', 'solid');
+});
+
+test('動きを減らす設定では、ボタンの色だけが変わる', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	const button = page.getByRole('link', { name: '代表挨拶を読む' });
+	await button.hover();
+	await page.mouse.down();
+
+	await expect(button).toHaveCSS('background-color', 'rgb(41, 173, 143)');
+	await expect(button).toHaveCSS('scale', 'none');
+	await expect(button.locator('[aria-hidden]')).toHaveCSS('translate', 'none');
 });
 
 test('旧サイトの特商法ページは、会社概要へ一時的に転送する', async ({ request }) => {
