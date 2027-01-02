@@ -103,7 +103,7 @@ const history = [
 		<ul class="divide-y divide-line border-y border-line">
 			{philosophy.map(({ title, description }) => (
 				<li class="grid items-center gap-3 py-6.5 md:grid-cols-[1fr_1.2fr] md:gap-14 md:py-8.5">
-					<h3 class="text-[1.6875rem] text-brand lg:text-[2.125rem]">{title}</h3>
+					<h3 class="text-[1.6875rem] text-brand-text lg:text-[2.125rem]">{title}</h3>
 					<p>{description}</p>
 				</li>
 			))}
@@ -158,7 +158,7 @@ const history = [
 		<ol class="space-y-7.5 px-2">
 			{history.map(({ date, dateTime, event }) => (
 				<li class="grid gap-1 md:grid-cols-[12.5rem_1fr] md:gap-5">
-					<time datetime={dateTime} class="font-bold text-brand">
+					<time datetime={dateTime} class="font-bold text-brand-text">
 						{date}
 					</time>
 					<p>{event}</p>

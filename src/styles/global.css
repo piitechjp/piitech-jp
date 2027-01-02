@@ -5,9 +5,9 @@
 	--font-sans:
 		Arial, 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic Medium', 'Yu Gothic', Meiryo, sans-serif;
 	--color-ink: #333;
-	--color-brand: #007a80;
-	--color-brand-dark: #00666b;
-	--color-accent: #2cb696;
+	--color-brand: #29ad8f;
+	/* ブランドカラーは白地の文字には薄すぎるため、文字には同じ色合いのまま暗くした色を使う */
+	--color-brand-text: #1c7661;
 	--color-tint: #dff0ed;
 	--color-surface: #f2f6f6;
 	--color-line: #cbd6d5;
@@ -37,7 +37,14 @@
 }
 
 @utility bg-gradient-brand {
-	background-image: linear-gradient(to right top, #5b51b2, #0075cc, #0090c9, #00a5b2, #2cb696);
+	background-image: linear-gradient(
+		to right top,
+		#5b51b2,
+		#0075cc,
+		#0090c9,
+		#00a5b2,
+		var(--color-brand)
+	);
 }
 
 @layer base {
@@ -57,8 +64,7 @@
 	}
 
 	:focus-visible {
-		/* 色の付いた帯の上では --focus-color で白に変える */
-		outline: 3px solid var(--focus-color, var(--color-ink));
+		outline: 3px solid var(--color-ink);
 		outline-offset: 3px;
 	}
 }

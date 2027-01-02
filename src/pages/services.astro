@@ -84,7 +84,7 @@ const cases = [
 					<div class="flex grow flex-col items-start p-5.5 md:px-7 md:pt-6.5 md:pb-7">
 						<h3 class="text-[1.375rem]">{name}</h3>
 						<p class="mt-2 mb-4">{description}</p>
-						<a href={href} class="mt-auto font-bold text-brand underline underline-offset-4">
+						<a href={href} class="mt-auto font-bold text-brand-text underline underline-offset-4">
 							{linkText}
 						</a>
 					</div>
@@ -112,8 +112,8 @@ const cases = [
 							{ heading: 'お手伝いできること', items: offers }
 						].map(({ heading, items }) => (
 							<div>
-								<h4 class="mb-2 font-bold text-brand">{heading}</h4>
-								<ul class="list-disc pl-5 marker:text-accent">
+								<h4 class="mb-2 font-bold text-brand-text">{heading}</h4>
+								<ul class="list-disc pl-5 marker:text-brand">
 									{items.map((item) => (
 										<li class="py-1 leading-[1.7]">{item}</li>
 									))}
@@ -137,11 +137,11 @@ const cases = [
 						<Image src={image} alt="" class="h-27 w-auto md:h-37.5" />
 					</div>
 					<div class="p-5.5 md:px-8 md:pt-7 md:pb-8">
-						<p class="inline-block rounded-[3px] bg-tint px-3 py-0.5 text-sm font-bold text-brand-dark">
+						<p class="inline-block rounded-[3px] bg-tint px-3 py-0.5 text-sm font-bold text-brand-text">
 							{category}
 						</p>
 						<h3 class="mt-3 text-[1.1875rem] md:text-[1.3125rem]">{title}</h3>
-						<dl class="mt-4.5 [&_dt]:text-[0.9375rem] [&_dt]:font-bold [&_dt]:text-brand">
+						<dl class="mt-4.5 [&_dt]:text-[0.9375rem] [&_dt]:font-bold [&_dt]:text-brand-text">
 							<dt>ご相談</dt>
 							<dd class="mb-3.5">{request}</dd>
 							<dt>対応したこと</dt>
