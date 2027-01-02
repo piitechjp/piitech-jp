@@ -11,10 +11,12 @@ const external = href.startsWith('https://');
 
 <a
 	href={href}
+	data-arrow-link
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noopener' : undefined}
 	class:list={[
-		'inline-flex min-h-13 items-center gap-3.5 rounded px-6 font-bold text-brand-text hover:underline',
+		// スマホでは、置く場所によらず中央にそろえる
+		'flex w-fit max-md:mx-auto md:inline-flex min-h-13 items-center gap-3.5 rounded px-6 font-bold text-brand-text hover:underline',
 		variant === 'outline' ? 'border border-brand' : 'bg-white'
 	]}
 >

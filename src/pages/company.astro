@@ -103,7 +103,7 @@ const history = [
 		<ul class="divide-y divide-line border-y border-line">
 			{philosophy.map(({ title, description }) => (
 				<li class="grid items-center gap-3 py-6.5 md:grid-cols-[1fr_1.2fr] md:gap-14 md:py-8.5">
-					<h3 class="text-[1.6875rem] text-brand-text lg:text-[2.125rem]">{title}</h3>
+					<h3 class="text-[1.6875rem] text-brand lg:text-[2.125rem]">{title}</h3>
 					<p>{description}</p>
 				</li>
 			))}
@@ -111,45 +111,47 @@ const history = [
 	</Section>
 
 	<Section label="Message" title="代表挨拶" id="message">
-		<div class="max-w-[46em] space-y-4">
-			<p>
-				2024年に個人事業として仕事を始め、2026年11月に法人化しました。お客さまに安心してお取引いただき、責任を持って長くお付き合いできる体制を整えるためです。
-			</p>
-			<p>
-				AIの広がりで、誰でもシステムやサイトを形にできる時代になりました。その一方で、できたものをこのまま公開してよいのか、そもそも何をつくるべきなのかを判断する難しさは、むしろ増していると感じています。
-			</p>
-			<p>
-				私たちが大切にしているのは、つくる前に「やらないこと」を決めることです。本当に必要なものに絞り、公開したあともお客さまのチームで続けていける仕組みにしてお渡しします。
-			</p>
-			<p>
-				これからは、要件の整理や設計といった、つくる前の段階からお力になる仕事に、いっそう力を入れてまいります。
-			</p>
-			<p class="pt-2.5 text-lg font-bold">
-				{company.name} {company.representative}
-			</p>
-		</div>
-		<div class="mt-13 grid grid-cols-[6rem_1fr] items-start gap-5 border-t border-line pt-9 md:items-center md:grid-cols-[10rem_1fr] md:gap-9">
-			<Image src={portrait} alt="栗原 誠のイラスト" class="w-full rounded-full" />
-			<div>
-				<h3 class="text-xl">代表プロフィール</h3>
+		<div class="grid gap-13 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-16">
+			<div class="space-y-4">
 				<p>
-					2014年からWeb業界で働き、事業会社で10名を超えるチームのマネジメントとテックリードを経験。2024年に独立しました。得意領域はフロントエンドですが、設計からインフラまで対応します。JAWS-UG福井の運営メンバーです。
+					2024年に個人事業として仕事を始め、2026年11月に法人化しました。お客さまに安心してお取引いただき、責任を持って長くお付き合いできる体制を整えるためです。
 				</p>
-				<ul class="mt-4 flex flex-wrap gap-2 md:gap-2.5">
-					{socialLinks.map(({ name, href, icon }) => (
-						<li>
-							<a
-								href={href}
-								target="_blank"
-								rel="noopener"
-								class="inline-flex min-h-11 items-center gap-2 rounded border border-line px-3 text-[0.9375rem] font-bold hover:underline md:px-4"
-							>
-								<Image src={icon} alt="" class="size-5.5" />
-								{name}
-							</a>
-						</li>
-					))}
-				</ul>
+				<p>
+					AIの広がりで、誰でもシステムやサイトを形にできる時代になりました。その一方で、できたものをこのまま公開してよいのか、そもそも何をつくるべきなのかを判断する難しさは、むしろ増していると感じています。
+				</p>
+				<p>
+					私たちが大切にしているのは、つくる前に「やらないこと」を決めることです。本当に必要なものに絞り、公開したあともお客さまのチームで続けていける仕組みにしてお渡しします。
+				</p>
+				<p>
+					これからは、要件の整理や設計といった、つくる前の段階からお力になる仕事に、いっそう力を入れてまいります。
+				</p>
+				<p class="pt-2.5 text-lg font-bold">
+					{company.name} {company.representative}
+				</p>
+			</div>
+			<div class="grid grid-cols-[6rem_1fr] items-start gap-5 border-t border-line pt-9 md:grid-cols-[10rem_1fr] md:items-center md:gap-9 lg:grid-cols-1 lg:justify-items-center lg:gap-5 lg:rounded-lg lg:border-0 lg:bg-surface lg:p-7">
+				<Image src={portrait} alt="栗原 誠のイラスト" class="w-full rounded-full lg:w-40" />
+				<div>
+					<h3 class="text-xl">代表プロフィール</h3>
+					<p>
+						2014年からWeb業界で働き、事業会社で10名を超えるチームのマネジメントとテックリードを経験。2024年に独立しました。得意領域はフロントエンドですが、設計からインフラまで対応します。JAWS-UG福井の運営メンバーです。
+					</p>
+					<ul class="mt-4 flex flex-wrap gap-2 md:gap-2.5">
+						{socialLinks.map(({ name, href, icon }) => (
+							<li>
+								<a
+									href={href}
+									target="_blank"
+									rel="noopener"
+									class="inline-flex min-h-11 items-center gap-2 rounded border border-line px-3 text-[0.9375rem] font-bold hover:underline md:px-4"
+								>
+									<Image src={icon} alt="" class="size-5.5" />
+									{name}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
 			</div>
 		</div>
 	</Section>
