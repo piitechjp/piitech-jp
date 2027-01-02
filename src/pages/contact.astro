@@ -1,0 +1,38 @@
+---
+import contactBackground from '../assets/backgrounds/contact.jpg';
+import PageHero from '../components/PageHero.astro';
+import Layout from '../layouts/Layout.astro';
+
+const formUrl =
+	'https://docs.google.com/forms/d/e/1FAIpQLSeVxf4cByP8uPDzMWBmr2KJUqhG4tIMGWbu_kB6tDbBogXqjw/viewform';
+---
+
+<Layout
+	title="お問い合わせ"
+	description="株式会社ぴいてっくへのお仕事のご相談、会社へのお問い合わせはこちらのフォームからお送りください。"
+	showContact={false}
+>
+	<PageHero label="Contact" title="お問い合わせ" background={contactBackground} />
+	<div class="container max-w-180 py-15 md:py-24">
+		<p>
+			お仕事のご相談や会社へのお問い合わせは、下のフォームからお送りください。お預かりした情報は
+			<a href="/privacy-policy" class="text-brand underline">
+				プライバシーポリシー
+			</a>
+			に沿って取り扱います。
+		</p>
+		<p class="mt-3 mb-9">
+			フォームが表示されないときは、
+			<a href={formUrl} target="_blank" rel="noopener" class="text-brand underline">
+				フォームを別の画面で開いて
+			</a>
+			ください。
+		</p>
+		<iframe
+			src={`${formUrl}?embedded=true`}
+			title="お問い合わせフォーム"
+			class="h-375 w-full"
+			loading="lazy"
+		></iframe>
+	</div>
+</Layout>

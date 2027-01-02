@@ -1,0 +1,13 @@
+---
+import PageHero from '../components/PageHero.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+{/* 公告は掲載中に URL を変えられないので、このページのアドレスは動かさない */}
+<Layout title="電子公告" description="株式会社ぴいてっくの電子公告を掲載するページです。">
+	<PageHero label="Public Notice" title="電子公告" />
+	<div class="container py-15 md:py-24">
+		<p>当社の公告方法は電子公告です。公告は、このページに掲載します。</p>
+		<p class="mt-8 rounded-lg bg-surface px-6 py-8 font-bold md:px-9">現在、公告はありません。</p>
+	</div>
+</Layout>

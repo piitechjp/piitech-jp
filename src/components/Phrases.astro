@@ -1,0 +1,12 @@
+---
+interface Props {
+	/** 途中で折り返してほしくないまとまり */
+	parts: string[];
+}
+
+const { parts } = Astro.props;
+---
+
+{parts.map((part) => (
+	<span class="inline-block">{part}</span>
+))}

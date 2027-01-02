@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/piitech.png';
+import { mainLinks, siteName } from '../data/site';
+---
+
+<header class="relative z-20 bg-white">
+	<div class="container flex min-h-16 items-center justify-between md:min-h-21">
+		<a href="/" class="shrink-0">
+			<Image
+				src={logo}
+				alt={siteName}
+				loading="eager"
+				class="h-[1.875rem] w-auto lg:h-[2.375rem]"
+			/>
+		</a>
+		<nav aria-label="メインメニュー">
+			<button
+				type="button"
+				id="menu-button"
+				aria-expanded="false"
+				aria-controls="menu"
+				aria-label="メニュー"
+				class="group -mr-2.5 grid size-11 cursor-pointer place-items-center md:hidden"
+			>
+				<svg
+					class="size-6"
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-width="2.4"
+				>
+					<path class="group-aria-expanded:hidden" d="M2 4h20M2 12h20M2 20h20"></path>
+					<path class="hidden group-aria-expanded:block" d="M4 4l16 16M4 20L20 4"></path>
+				</svg>
+			</button>
+			<ul
+				id="menu"
+				class="absolute inset-x-0 top-full hidden border-y border-line bg-white px-5 py-2 font-bold shadow-lg data-open:block md:static md:flex md:items-center md:gap-4 md:border-0 md:p-0 md:text-[0.9375rem] md:shadow-none lg:gap-7"
+			>
+				{mainLinks.map(({ name, href }) => (
+					<li>
+						<a
+							href={href}
+							class:list={[
+								'block py-3 hover:underline',
+								href === '/contact' && 'md:rounded-md md:bg-brand md:px-5 md:py-2.5 md:text-white'
+							]}
+						>
+							{name}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const button = document.getElementById('menu-button');
+	const menu = document.getElementById('menu');
+
+	const setOpen = (open: boolean) => {
+		menu?.toggleAttribute('data-open', open);
+		button?.setAttribute('aria-expanded', String(open));
+	};
+
+	button?.addEventListener('click', () => setOpen(!menu?.hasAttribute('data-open')));
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape' || !menu?.hasAttribute('data-open')) return;
+		setOpen(false);
+		button?.focus();
+	});
+	// 「ブログ」は同じページの中へ移るだけのことがあるので、開いたままにしない
+	menu?.addEventListener('click', () => setOpen(false));
+</script>

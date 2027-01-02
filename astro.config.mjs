@@ -12,6 +12,8 @@ export default defineConfig({
 	// 既定では画像変換（IMAGES）とセッション（KV）が Cloudflare に作られる。使わないので外す
 	adapter: cloudflare({ imageService: 'compile' }),
 	session: false,
+	// 旧サイトの特商法ページ。販売を始めたら作り直すので、一時的な転送にする
+	redirects: { '/commerce-law': { status: 302, destination: '/company' } },
 	integrations: [sitemap()],
 	vite: { plugins: [tailwindcss()] }
 });
