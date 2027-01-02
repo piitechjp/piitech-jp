@@ -54,6 +54,15 @@ test('スマホではボタンでメニューを開け閉めできる', async ({
 	await expect(button).toBeFocused();
 });
 
+test('メニューを開いたまま幅を広げると、横並びに戻る', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 667 });
+	await page.goto('/');
+	await page.getByRole('button', { name: 'メニュー' }).click();
+	await page.setViewportSize({ width: 1024, height: 768 });
+
+	await expect(page.locator('#menu')).toHaveCSS('display', 'flex');
+});
+
 test('ブログを選ぶとメニューが閉じて、その場所へ移る', async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 667 });
 	await page.goto('/');
