@@ -1,0 +1,31 @@
+---
+interface Props {
+	href: string;
+	/** solid は色の付いた帯の上に置く白いボタン */
+	variant?: 'outline' | 'solid';
+}
+
+const { href, variant = 'outline' } = Astro.props;
+const external = href.startsWith('https://');
+---
+
+<a
+	href={href}
+	data-arrow-link
+	target={external ? '_blank' : undefined}
+	rel={external ? 'noopener' : undefined}
+	class:list={[
+		// スマホでは、置く場所によらず中央にそろえる
+		'group/arrow pressable flex min-h-12 w-fit items-center gap-3.5 rounded px-6 font-bold text-brand-text max-md:mx-auto md:inline-flex',
+		'hover:text-white focus-visible:text-white active:text-white',
+		variant === 'outline'
+			? 'border border-brand hover:bg-brand focus-visible:bg-brand active:bg-brand'
+			: 'bg-white hover:bg-brand-text focus-visible:bg-brand-text active:bg-brand-text'
+	]}
+>
+	<slot />
+	<span
+		class="size-2 shrink-0 rotate-45 border-t-2 border-r-2 transition-transform duration-200 motion-safe:group-hover/arrow:translate-x-1 motion-safe:group-focus-visible/arrow:translate-x-1"
+		aria-hidden="true"
+	></span>
+</a>

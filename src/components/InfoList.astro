@@ -1,0 +1,19 @@
+---
+interface Props {
+	/** 見出しの列を狭くし、スマホでも横に並べる */
+	compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<dl
+	class:list={[
+		'border-t border-line *:flex *:border-b *:border-line [&_dt]:shrink-0 [&_dt]:font-bold',
+		compact
+			? '*:gap-3 *:px-1 *:py-4 md:*:gap-5 [&_dt]:w-20 md:[&_dt]:w-32'
+			: '*:flex-col *:gap-1 *:px-2 *:py-5 md:*:flex-row md:*:gap-5 md:[&_dt]:w-48'
+	]}
+>
+	<slot />
+</dl>

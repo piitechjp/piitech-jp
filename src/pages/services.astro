@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import homeBackground from '../assets/backgrounds/home.jpg';
+import caseAi from '../assets/illustrations/case-ai.svg';
+import caseCms from '../assets/illustrations/case-cms.svg';
+import caseRelease from '../assets/illustrations/case-release.svg';
+import caseReview from '../assets/illustrations/case-review.svg';
+import contractImage from '../assets/illustrations/contract.svg';
+import mediaImage from '../assets/illustrations/media.svg';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { services } from '../data/services';
+import Layout from '../layouts/Layout.astro';
+
+// 事業を足すときは、ここに1件加えると並ぶ
+const businesses = [
+	{
+		name: '受託',
+		description:
+			'お客さまからのご依頼で、Webサイトやシステムの開発、技術顧問などを行います。現在の主力です。',
+		image: contractImage,
+		href: '#contract',
+		linkText: 'お引き受けしていること'
+	},
+	{
+		name: 'メディア',
+		description: 'Webメディアを自社で企画し、運営しています。',
+		image: mediaImage,
+		href: '/works',
+		linkText: '運営サービス'
+	}
+];
+
+// 社名と、お客さまやサービスを特定できる情報は載せない
+const cases = [
+	{
+		category: '要件定義・設計',
+		title: '試作段階のシステムを、公開まで伴走',
+		image: caseRelease,
+		request: '試作品はあるものの、この先どのように公開に進めてよいかわからない状態でした。',
+		action:
+			'要件の整理から入り、社内で運用を続けられるかを基準に、複数の構成を比べてご提案しました。そのまま設計・実装・公開まで担当しました。'
+	},
+	{
+		category: '技術顧問',
+		title: 'AIと考えた設計やコードのレビュー',
+		image: caseReview,
+		request:
+			'つくりたいものは決まっているものの、AIと相談して出てきた内容が正しいか判断できない状態でした。',
+		action:
+			'AIによる確認に加えて自分の目でも読み、プロジェクトの設計の意図に合っているかを見て、直す点をお返ししました。'
+	},
+	{
+		category: 'AI開発の導入',
+		title: 'AIを使った開発の手順を、チームに導入',
+		image: caseAi,
+		request: '少ない人数で、品質と開発の速さを両立する必要がありました。',
+		action:
+			'開発の決まりをAIにも読める形で整え、自動テストとAIのレビューを、変更を取り込む前に必ず通す仕組みにしました。メンバーへのレクチャーも行いました。'
+	},
+	{
+		category: 'Webサイト制作',
+		title: '自社で更新できるWebサイトの制作',
+		image: caseCms,
+		request: '公開後の更新を、お客さまご自身で行えるようにする必要がありました。',
+		action: 'WordPressで設計から公開までを担当し、担当の方が触る範囲に合わせて権限を分けました。'
+	}
+];
+---
+
+<Layout
+	title="事業内容"
+	description="株式会社ぴいてっくの事業内容と支援事例です。要件定義・設計、技術顧問、Webサイト制作・システム開発、保守・運用改善をお引き受けします。"
+>
+	<PageHero label="Service" title="事業内容" background={homeBackground} />
+
+	<Section label="Business" title="私たちの事業">
+		<ul class="grid gap-3.5 md:grid-cols-2 md:gap-6">
+			{businesses.map(({ name, description, image, href, linkText }) => (
+				<li class="flex flex-col overflow-hidden rounded-lg border border-line">
+					<div class="grid h-32 place-items-center bg-tint md:h-48">
+						<Image src={image} alt="" class="h-28 w-auto md:h-36" />
+					</div>
+					<div class="flex grow flex-col items-start p-6 md:px-7 md:pt-6 md:pb-7">
+						<h3 class="text-xl">{name}</h3>
+						<p class="mt-2 mb-4">{description}</p>
+						<a href={href} class="mt-auto font-bold text-brand-text underline underline-offset-4">
+							{linkText}
+						</a>
+					</div>
+				</li>
+			))}
+		</ul>
+	</Section>
+
+	<Section label="Service" title={['受託で', 'お引き受けしていること']} id="contract" shaded>
+		<ul class="grid gap-5 md:gap-7">
+			{services.map(({ name, description, image, situations, offers }) => (
+				<li class="overflow-hidden rounded-lg bg-white">
+					<div class="md:flex">
+						<div class="grid h-36 place-items-center bg-tint md:h-auto md:min-h-48 md:w-70 md:shrink-0">
+							<Image src={image} alt="" class="h-24 w-auto md:h-32" />
+						</div>
+						<div class="self-center px-6 pt-6 md:px-9 md:py-8">
+							<h3 class="text-xl md:text-2xl">{name}</h3>
+							<p class="mt-2.5">{description}</p>
+						</div>
+					</div>
+					<div class="grid gap-6 p-6 md:grid-cols-2 md:gap-12 md:px-9 md:pt-8 md:pb-9">
+						{[
+							{ heading: 'こんなときに', items: situations },
+							{ heading: 'お手伝いできること', items: offers }
+						].map(({ heading, items }) => (
+							<div>
+								<h4 class="mb-2 font-bold text-brand-text">{heading}</h4>
+								<ul class="list-disc pl-5 marker:text-brand">
+									{items.map((item) => (
+										<li class="py-1">{item}</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</div>
+				</li>
+			))}
+		</ul>
+	</Section>
+
+	<Section label="Case" title="支援事例" id="cases">
+		<p class="-mt-2.5 mb-6 text-sm md:-mt-5 md:mb-8">
+			お客さまが特定されないように、内容の一部を省いています。
+		</p>
+		<ul class="grid gap-5 md:grid-cols-2 md:gap-7">
+			{cases.map(({ category, title, image, request, action }) => (
+				<li class="overflow-hidden rounded-lg border border-line">
+					<div class="grid h-32 place-items-center bg-tint md:h-48">
+						<Image src={image} alt="" class="h-28 w-auto md:h-36" />
+					</div>
+					<div class="p-6 md:px-8 md:pt-7 md:pb-8">
+						<p class="inline-block rounded-sm bg-surface px-3 py-0.5 text-sm font-bold text-brand-text">
+							{category}
+						</p>
+						<h3 class="mt-3 text-xl">{title}</h3>
+						<dl class="mt-5 [&_dt]:font-bold [&_dt]:text-brand-text">
+							<dt>ご相談</dt>
+							<dd class="mb-3.5">{request}</dd>
+							<dt>対応したこと</dt>
+							<dd>{action}</dd>
+						</dl>
+					</div>
+				</li>
+			))}
+		</ul>
+	</Section>
+</Layout>

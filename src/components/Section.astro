@@ -1,0 +1,29 @@
+---
+import Phrases from './Phrases.astro';
+
+interface Props {
+	/** 見出しの上に添える英語 */
+	label: string;
+	/** 折り返す位置を決めたいときは、まとまりごとに分ける */
+	title: string | string[];
+	id?: string;
+	/** 前の区切りと見分けるための薄い背景 */
+	shaded?: boolean;
+}
+
+const { label, title, id, shaded = false } = Astro.props;
+---
+
+<section id={id} class:list={['py-16 md:py-24', shaded && 'bg-surface']}>
+	<div class="container">
+		<div class="mb-7 md:mb-12">
+			<p class="font-bold text-brand-text" lang="en">
+				{label}
+			</p>
+			<h2 class="text-2xl leading-snug md:text-3xl md:leading-snug">
+				{Array.isArray(title) ? <Phrases parts={title} /> : title}
+			</h2>
+		</div>
+		<slot />
+	</div>
+</section>

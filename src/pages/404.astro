@@ -1,11 +1,13 @@
 ---
+import ArrowLink from '../components/ArrowLink.astro';
+import PageHero from '../components/PageHero.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="ページが見つかりませんでした">
-	<h1 class="text-2xl font-bold text-primary-dark">ページが見つかりませんでした</h1>
-	<p>URLが間違っているか、ページが移動または削除された可能性があります。</p>
-	<a href="/" class="underline">
-		トップページへ
-	</a>
+	<PageHero label="404 Not Found" title="ページが見つかりませんでした" />
+	<div class="container py-16 md:py-24">
+		<p class="mb-7">お探しのページは、移動したか削除された可能性があります。</p>
+		<ArrowLink href="/">トップページへ</ArrowLink>
+	</div>
 </Layout>

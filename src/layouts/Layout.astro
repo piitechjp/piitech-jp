@@ -1,13 +1,20 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { siteName } from '../data/site';
 
 interface Props {
 	/** 省くと社名だけになる（トップページ用） */
 	title?: string;
+	/** 検索結果や共有したときに出る説明 */
+	description?: string;
+	/** フッターの上の、お問い合わせへの案内を出すか */
+	showContact?: boolean;
 }
 
-const siteName = '株式会社ぴいてっく';
-const { title } = Astro.props;
+const { title, description, showContact = true } = Astro.props;
+const fullTitle = title ? `${title} | ${siteName}` : siteName;
 // ビルド時の pathname は /index.html や /contact.html になるので、公開する URL の形に直す
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(path, Astro.site);
@@ -18,14 +25,22 @@ const canonical = new URL(path, Astro.site);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{title ? `${title} | ${siteName}` : siteName}</title>
+		<title>{fullTitle}</title>
+		{description && <meta name="description" content={description} />}
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" href="/favicon.ico" />
+		<meta property="og:title" content={fullTitle} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:locale" content="ja_JP" />
 	</head>
-	<body class="flex min-h-screen flex-col font-sans text-black">
-		<main class="flex grow flex-col items-center justify-center gap-4 p-4 text-center">
+	<body class="flex min-h-screen flex-col bg-white font-sans leading-7 text-ink">
+		<Header />
+		<main class="grow">
 			<slot />
 		</main>
-		<footer class="p-4 text-center text-sm">© {siteName}</footer>
+		<Footer showContact={showContact} />
 	</body>
 </html>

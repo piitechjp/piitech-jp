@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import facebookIcon from '../assets/icons/facebook.png';
+import githubIcon from '../assets/icons/github.png';
+import xIcon from '../assets/icons/x.png';
+import portrait from '../assets/illustrations/representative.png';
+import InfoList from '../components/InfoList.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { company } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+
+const philosophy = [
+	{
+		title: '未来を面倒くさがれ',
+		description:
+			'くり返す作業や、あとで増える手間を、今のうちになくしておく。この先に想定できる広がりは、はじめから設計に織り込む。将来の楽のための努力は惜しまない。'
+	},
+	{
+		title: '同じ問題をくり返すな',
+		description:
+			'防げなかった問題は、その場の対応で終わらせず、原因までさかのぼって仕組みで解決する。'
+	},
+	{
+		title: '今が正しいと思え',
+		description:
+			'昨日の正解は、今日の正解とは限らない。プログラムとして正しくても、使う人が不便なら、事業としては不正解。いくつもの視点から今の最善を考え抜き、自信を持って選ぶ。変わったら、また選び直す。'
+	}
+];
+
+const socialLinks = [
+	{ name: 'X', href: 'https://x.com/pitolick_tech', icon: xIcon },
+	{ name: 'Facebook', href: 'https://www.facebook.com/kurihara.makoto.7/', icon: facebookIcon },
+	{ name: 'GitHub', href: 'https://github.com/pitolick', icon: githubIcon }
+];
+
+const history = [
+	{
+		date: '2024年3月',
+		dateTime: '2024-03',
+		event: '個人事業「ぴいてっく」として、Web制作・開発の仕事を始める'
+	},
+	{ date: '2026年11月', dateTime: '2026-11', event: '法人化し、株式会社ぴいてっくを設立' }
+];
+---
+
+<Layout
+	title="会社概要"
+	description="株式会社ぴいてっく（福井県坂井市）の会社概要、企業理念、代表挨拶、沿革です。"
+>
+	<PageHero label="Company" title="会社概要" />
+
+	<Section label="Profile" title="会社概要">
+		<InfoList>
+			<div>
+				<dt>社名</dt>
+				<dd>{company.name}</dd>
+			</div>
+			<div>
+				<dt>英文社名</dt>
+				<dd>Piitech Inc.</dd>
+			</div>
+			<div>
+				<dt>代表者</dt>
+				<dd>{company.representative}</dd>
+			</div>
+			<div>
+				<dt>設立</dt>
+				<dd>{company.established}</dd>
+			</div>
+			<div>
+				<dt>資本金</dt>
+				<dd>30万円</dd>
+			</div>
+			<div>
+				<dt>所在地</dt>
+				<dd>{company.address}</dd>
+			</div>
+			<div>
+				<dt>事業内容</dt>
+				<dd>
+					<ul>
+						<li>ソフトウェア等の企画・開発とコンサルティング</li>
+						<li>ウェブサイトの企画・制作・運営</li>
+						<li>インターネット広告代理と成果報酬型広告</li>
+					</ul>
+				</dd>
+			</div>
+			<div>
+				<dt>公告方法</dt>
+				<dd>
+					電子公告（
+					<a href="/public-notice" class="underline">
+						電子公告のページ
+					</a>
+					に掲載します）
+				</dd>
+			</div>
+		</InfoList>
+	</Section>
+
+	<Section label="Philosophy" title="企業理念" id="philosophy" shaded>
+		<ul class="divide-y divide-line border-y border-line">
+			{philosophy.map(({ title, description }) => (
+				<li class="space-y-3 py-6 md:flex md:items-center md:gap-14 md:space-y-0 md:py-8">
+					<h3 class="shrink-0 text-2xl text-brand md:w-3/7 lg:text-3xl">{title}</h3>
+					<p>{description}</p>
+				</li>
+			))}
+		</ul>
+	</Section>
+
+	<Section label="Message" title="代表挨拶" id="message">
+		<div class="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
+			<div class="space-y-4">
+				<p>
+					2024年に個人事業として仕事を始め、2026年11月に法人化しました。お客さまに安心してお取引いただき、責任を持って長くお付き合いできる体制を整えるためです。
+				</p>
+				<p>
+					AIの広がりで、誰でもシステムやサイトを形にできる時代になりました。その一方で、できたものをこのまま公開してよいのか、そもそも何をつくるべきなのかを判断する難しさは、むしろ増していると感じています。
+				</p>
+				<p>
+					私たちが大切にしているのは、つくる前に「やらないこと」を決めることです。本当に必要なものに絞り、公開したあともお客さまのチームで続けていける仕組みにしてお渡しします。
+				</p>
+				<p>
+					これからは、要件の整理や設計といった、つくる前の段階からお力になる仕事に、いっそう力を入れてまいります。
+				</p>
+				<p class="pt-2.5 text-lg font-bold">
+					{company.name} {company.representative}
+				</p>
+			</div>
+			<div class="flex items-start gap-5 border-t border-line pt-9 md:items-center md:gap-9 lg:w-80 lg:shrink-0 lg:flex-col lg:gap-5 lg:rounded-lg lg:border-0 lg:bg-surface lg:p-7">
+				<Image src={portrait} alt="栗原 誠のイラスト" class="w-24 shrink-0 rounded-full md:w-40" />
+				<div>
+					<h3 class="text-xl">代表プロフィール</h3>
+					<p>
+						2014年からWeb業界で働き、事業会社で10名を超えるチームのマネジメントとテックリードを経験。2024年に独立しました。得意領域はフロントエンドですが、設計からインフラまで対応します。JAWS-UG福井の運営メンバーです。
+					</p>
+					<ul class="mt-4 flex flex-wrap gap-2 md:gap-2.5">
+						{socialLinks.map(({ name, href, icon }) => (
+							<li>
+								<a
+									href={href}
+									target="_blank"
+									rel="noopener"
+									class="pressable inline-flex min-h-11 items-center gap-2 rounded border border-line bg-white px-3 text-sm font-bold hover:border-brand hover:bg-tint focus-visible:border-brand focus-visible:bg-tint active:border-brand active:bg-tint md:px-4"
+								>
+									<Image src={icon} alt="" class="size-5" />
+									{name}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<Section label="History" title="沿革" id="history" shaded>
+		<ol class="space-y-8 px-2">
+			{history.map(({ date, dateTime, event }) => (
+				<li class="flex flex-col gap-1 md:flex-row md:gap-5">
+					<time datetime={dateTime} class="shrink-0 font-bold text-brand-text md:w-48">
+						{date}
+					</time>
+					<p>{event}</p>
+				</li>
+			))}
+		</ol>
+	</Section>
+</Layout>

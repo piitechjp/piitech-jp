@@ -1,7 +1,75 @@
 @import 'tailwindcss';
 
 @theme {
-	--color-black: #333;
-	--color-primary: #2cb696;
-	--color-primary-dark: #008990;
+	/* 日本語フォントは約9.5MBあるので配信せず、端末のものを使う */
+	--font-sans:
+		Arial, 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic Medium', 'Yu Gothic', Meiryo, sans-serif;
+	--color-ink: #333;
+	--color-brand: #29ad8f;
+	/* ブランドカラーは白地の文字には薄すぎるため、小さな文字には、読める範囲でいちばん明るい同じ色相の緑を使う */
+	--color-brand-text: #008063;
+	--color-tint: #dff0ed;
+	--color-surface: #f2f6f6;
+	--color-line: #cbd6d5;
+
+	--text-shadow-hero: 0 1px 2px #003a5a73, 0 0 14px #003a5a80;
+
+	--animate-float: float 5s ease-in-out infinite;
+	--animate-float-shadow: float-shadow 5s ease-in-out infinite;
+
+	@keyframes float {
+		50% {
+			transform: translateY(-22px);
+		}
+	}
+	@keyframes float-shadow {
+		50% {
+			transform: scale(0.78);
+			opacity: 0.6;
+		}
+	}
+}
+
+@utility container {
+	margin-inline: auto;
+	max-width: var(--container-6xl);
+	padding-inline: --spacing(5);
+}
+
+@utility bg-gradient-brand {
+	background-image: linear-gradient(
+		to right top,
+		#5b51b2,
+		#0075cc,
+		#0090c9,
+		#00a5b2,
+		var(--color-brand)
+	);
+}
+
+/* ボタンの反応。動きを減らす設定の端末では、色だけを変える */
+@utility pressable {
+	@apply transition duration-200 motion-safe:active:scale-95;
+}
+
+@layer base {
+	h1,
+	h2,
+	h3 {
+		line-height: 1.35;
+		font-weight: 700;
+		/* 日本語を文節の途中で折り返さない（対応していないブラウザーでは無視される） */
+		word-break: auto-phrase;
+		text-wrap: balance;
+	}
+
+	p,
+	dd {
+		text-wrap: pretty;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-ink);
+		outline-offset: 3px;
+	}
 }

@@ -1,0 +1,21 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	src: ImageMetadata;
+}
+
+const { src } = Astro.props;
+---
+
+{/* グラデーションの上に薄く重ねる写真。薄いので画質は低くてよい */}
+<Image
+	src={src}
+	alt=""
+	widths={[640, 1280, 1920]}
+	sizes="100vw"
+	quality={45}
+	loading="eager"
+	class="absolute inset-0 -z-10 size-full object-cover opacity-20"
+/>

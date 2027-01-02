@@ -1,8 +1,177 @@
 ---
+import { Image } from 'astro:assets';
+import homeBackground from '../assets/backgrounds/home.jpg';
+import aboutImage from '../assets/illustrations/about.svg';
+import floatingPc from '../assets/illustrations/floating-pc.png';
+import weblogImage from '../assets/illustrations/weblog.svg';
+import noteLogo from '../assets/logos/note.svg';
+import zennLogo from '../assets/logos/zenn.png';
+import ArrowLink from '../components/ArrowLink.astro';
+import HeroBackground from '../components/HeroBackground.astro';
+import InfoList from '../components/InfoList.astro';
+import Phrases from '../components/Phrases.astro';
+import Section from '../components/Section.astro';
+import SiteScreenshot from '../components/SiteScreenshot.astro';
+import { services } from '../data/services';
+import { company } from '../data/site';
+import { works } from '../data/works';
 import Layout from '../layouts/Layout.astro';
+
+// note と Zenn のロゴは公式の配布素材。条件があるので、色・形・比率を変えず、まわりの余白も詰めない
+const blogs = [
+	{
+		name: 'note',
+		description: '経営や発注に関わる方に向けて、Webサイトやシステムとの付き合い方を書いています。',
+		href: 'https://note.com/piitech',
+		image: noteLogo,
+		imageClass: 'w-28 md:w-52'
+	},
+	{
+		name: 'Zenn',
+		description: 'エンジニアに向けて、AIを使った開発や個人開発について書いています。',
+		href: 'https://zenn.dev/pitolick',
+		image: zennLogo,
+		imageClass: 'w-20 md:w-40'
+	},
+	{
+		name: 'WEBLOGぴいてっく',
+		description: 'ぴいてっくの技術ブログです。',
+		href: 'https://blog.pitolick.com',
+		image: weblogImage,
+		imageClass: 'w-28 md:w-52'
+	}
+];
 ---
 
-<Layout>
-	<h1 class="text-2xl font-bold text-primary-dark">株式会社ぴいてっく</h1>
-	<p>ただいま準備中です。</p>
+<Layout description="福井県を拠点に、要件定義・設計からWebサイト制作・システム開発、公開後の運用改善までを行う会社です。">
+	<div class="relative isolate bg-gradient-brand text-white">
+		<HeroBackground src={homeBackground} />
+		<div class="container flex flex-col gap-12 pt-16 pb-14 md:min-h-180 md:flex-row md:items-center md:gap-16 md:py-24">
+			<div class="text-shadow-hero md:w-1/2 md:shrink-0">
+				<h1 class="text-3xl leading-snug lg:text-5xl lg:leading-snug">
+					<Phrases parts={['つくる前の相談から、', '公開後の運用まで。']} />
+				</h1>
+				<p class="mt-5 font-bold md:mt-8 md:max-w-lg md:text-lg md:leading-loose md:font-normal">
+					何をつくるかの整理と設計から、Webサイト制作・システム開発、公開後の改善まで。AIを使った開発のご相談もお受けします。
+				</p>
+			</div>
+			<div class="relative mx-auto w-60 pb-12 md:w-full md:max-w-sm md:pb-16">
+				<Image
+					src={floatingPc}
+					alt=""
+					widths={[384, 768]}
+					sizes="(min-width: 48rem) 384px, 240px"
+					loading="eager"
+					class="relative z-10 w-full animate-float motion-reduce:animate-none"
+				/>
+				<div class="absolute inset-x-1/7 bottom-2 h-6 animate-float-shadow bg-radial from-ink/50 to-transparent to-70% motion-reduce:animate-none"></div>
+			</div>
+		</div>
+	</div>
+
+	<section class="py-16 md:py-24">
+		<div class="container grid items-center gap-7 md:grid-cols-2 md:gap-16">
+			<div>
+				<p class="font-bold text-brand-text" lang="en">
+					About
+				</p>
+				<h2 class="text-2xl leading-snug md:text-3xl md:leading-snug">
+					<Phrases parts={['いま本当に必要なことを、', '一緒に見つけて形にする。']} />
+				</h2>
+				<p class="mt-5 mb-7">
+					AIを使えば、誰でも形にできる時代になりました。だからこそ、何をつくるべきか、このまま公開してよいかを、一緒に考える仕事を大切にしています。
+				</p>
+				<ArrowLink href="/company#message">代表挨拶を読む</ArrowLink>
+			</div>
+			<Image
+				src={aboutImage}
+				alt="付せんを貼ったボードから必要なものを見つけ、パソコンの画面に形にするイラスト"
+				class="w-full"
+			/>
+		</div>
+	</section>
+
+	<Section label="Service" title="事業内容" shaded>
+		<ul class="grid gap-5 md:gap-7 lg:grid-cols-2">
+			{services.map(({ name, summary, image }) => (
+				<li class="overflow-hidden rounded-lg bg-white md:flex">
+					<div class="grid h-36 place-items-center bg-tint md:h-auto md:w-40 md:shrink-0">
+						<Image src={image} alt="" class="w-32" />
+					</div>
+					<div class="p-6 md:px-7 md:py-8">
+						<h3 class="text-xl">{name}</h3>
+						<p class="mt-2.5">{summary}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+		<p class="mt-10 text-center">
+			<ArrowLink href="/services">事業内容と支援事例を見る</ArrowLink>
+		</p>
+	</Section>
+
+	<Section label="Works" title="運営サービス">
+		<ul class="grid gap-3.5 md:grid-cols-2 md:gap-6">
+			{works.map(({ name, description, href, fallback }) => (
+				<li class="overflow-hidden rounded-md border border-line">
+					<SiteScreenshot url={href} fallback={fallback} />
+					<div class="p-5 md:px-6 md:pt-6 md:pb-6">
+						<h3 class="text-lg">{name}</h3>
+						<p class="mt-2">{description}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+		<p class="mt-10 text-center">
+			<ArrowLink href="/works">運営サービスの一覧</ArrowLink>
+		</p>
+	</Section>
+
+	<Section label="Blog" title="ブログ" id="blog" shaded>
+		<ul class="grid gap-3 md:grid-cols-3 md:gap-6">
+			{blogs.map(({ name, description, href, image, imageClass }) => (
+				<li class="grid">
+					<a
+						href={href}
+						target="_blank"
+						rel="noopener"
+						class="group flex overflow-hidden rounded-lg bg-white md:flex-col"
+					>
+						<div class="grid min-h-28 w-28 shrink-0 place-items-center bg-tint md:h-40 md:w-full">
+							<Image src={image} alt="" class={imageClass} />
+						</div>
+						<div class="self-center p-5 md:self-start md:px-6 md:pt-6 md:pb-7">
+							<h3 class="text-lg wrap-anywhere text-brand-text group-hover:underline">{name}</h3>
+							<p class="mt-1.5 text-sm/6">{description}</p>
+						</div>
+					</a>
+				</li>
+			))}
+		</ul>
+	</Section>
+
+	<Section label="Company" title="会社情報">
+		<div class="flex flex-col gap-8 md:flex-row md:gap-20">
+			<div class="md:w-2/5 md:shrink-0">
+				<p class="mb-7">福井県を拠点に、Webサイト制作とシステム開発を行う会社です。</p>
+				<ArrowLink href="/company">会社概要・沿革を見る</ArrowLink>
+			</div>
+			<div class="md:grow">
+				<InfoList compact>
+					<div>
+						<dt>社名</dt>
+						<dd>{company.name}</dd>
+					</div>
+					<div>
+						<dt>代表者</dt>
+						<dd>{company.representative}</dd>
+					</div>
+					<div>
+						<dt>設立</dt>
+						<dd>{company.established}</dd>
+					</div>
+				</InfoList>
+			</div>
+		</div>
+	</Section>
 </Layout>
