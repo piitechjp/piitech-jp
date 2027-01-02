@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import homeBackground from '../assets/backgrounds/home.jpg';
 import ArrowLink from '../components/ArrowLink.astro';
 import PageHero from '../components/PageHero.astro';
+import SiteScreenshot from '../components/SiteScreenshot.astro';
 import { works } from '../data/works';
 import Layout from '../layouts/Layout.astro';
 ---
@@ -15,10 +15,10 @@ import Layout from '../layouts/Layout.astro';
 	<section class="container py-15 md:py-24">
 		<h2 class="border-b-2 border-brand pb-3.5 text-[1.375rem]">Webサイト・メディア</h2>
 		<ul>
-			{works.map(({ name, description, href, image }) => (
+			{works.map(({ name, description, href, fallback }) => (
 				<li class="grid items-center gap-5 border-b border-line py-8 md:grid-cols-[26.25rem_1fr] md:gap-13 md:py-11">
-					<div class="grid h-52.5 place-items-center rounded-md bg-tint md:h-65.5">
-						<Image src={image} alt="" class="h-37 w-auto md:h-47" />
+					<div class="overflow-hidden rounded-md border border-line">
+						<SiteScreenshot url={href} fallback={fallback} />
 					</div>
 					<div>
 						<h3 class="text-2xl">{name}</h3>

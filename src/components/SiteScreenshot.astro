@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+	/** 撮影するサイトのアドレス */
+	url: string;
+	/** 撮影の準備中や、読み込めなかったときに見せる絵 */
+	fallback: ImageMetadata;
+}
+
+const { url, fallback } = Astro.props;
+// WordPress.com の mShots。サイトの今の画面を撮って返し、およそ1日ごとに撮り直す
+const width = 800;
+const height = 600;
+const src = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=${width}&h=${height}`;
+---
+
+<div class="relative grid aspect-16/10 place-items-center overflow-hidden bg-tint">
+	<Image src={fallback} alt="" class="w-3/5" />
+	<img
+		src={src}
+		alt=""
+		width={width}
+		height={height}
+		loading="lazy"
+		data-screenshot
+		class="absolute inset-0 size-full object-cover object-top"
+	/>
+</div>
+
+<script>
+	for (const image of document.querySelectorAll<HTMLImageElement>('[data-screenshot]')) {
+		// 撮影が済んでいないと、指定と違う大きさの「準備中」の画像が返る
+		const hideUnlessReady = () => {
+			image.hidden = image.naturalWidth !== Number(image.getAttribute('width'));
+		};
+		image.addEventListener('load', hideUnlessReady);
+		image.addEventListener('error', hideUnlessReady);
+		if (image.complete) hideUnlessReady();
+	}
+</script>

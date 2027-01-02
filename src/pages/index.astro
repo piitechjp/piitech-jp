@@ -11,6 +11,7 @@ import HeroBackground from '../components/HeroBackground.astro';
 import InfoList from '../components/InfoList.astro';
 import Phrases from '../components/Phrases.astro';
 import Section from '../components/Section.astro';
+import SiteScreenshot from '../components/SiteScreenshot.astro';
 import { services } from '../data/services';
 import { company } from '../data/site';
 import { works } from '../data/works';
@@ -111,11 +112,9 @@ const blogs = [
 
 	<Section label="Works" title="運営サービス">
 		<ul class="grid gap-3.5 md:grid-cols-2 md:gap-6">
-			{works.map(({ name, description, image }) => (
+			{works.map(({ name, description, href, fallback }) => (
 				<li class="overflow-hidden rounded-md border border-line">
-					<div class="grid h-45 place-items-center bg-tint md:h-70">
-						<Image src={image} alt="" class="h-32 w-auto md:h-50" />
-					</div>
+					<SiteScreenshot url={href} fallback={fallback} />
 					<div class="p-4.5 md:px-5.5 md:pt-5.5 md:pb-6.5">
 						<h3 class="text-lg">{name}</h3>
 						<p class="mt-2 text-[0.9375rem]">{description}</p>

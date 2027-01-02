@@ -7,12 +7,13 @@ export const works = [
 		name: 'ええこみ！',
 		description: '漫画など電子書籍のセール情報ブログです。',
 		href: 'https://e-comi.pitolick.com',
-		image: ecomi
+		/** 画面の画像を出せないときの絵 */
+		fallback: ecomi
 	},
 	{
 		name: 'フィルムログ',
 		description: '映画などのレビューブログです。',
 		href: 'https://filmlog.pitolick.com',
-		image: filmlog
+		fallback: filmlog
 	}
 ];

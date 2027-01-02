@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 // 公開後も変えない URL。ページを足したらここに加える
 const pages = [
@@ -97,6 +97,55 @@ test('幅の狭いスマホでも、ブログの文字がカードの中に収�
 		.locator('#blog a')
 		.evaluateAll((cards) => cards.filter((card) => card.scrollWidth > card.clientWidth).length);
 	expect(clipped).toBe(0);
+});
+
+// mShots の代わりに、決めた大きさの画像か失敗を返す
+const mockScreenshots = async (page: Page, size?: { width: number; height: number }) => {
+	await page.route('https://s.wordpress.com/**', (route) =>
+		size
+			? route.fulfill({
+					contentType: 'image/svg+xml',
+					body: `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}"/>`
+				})
+			: route.abort()
+	);
+};
+
+test('運営サービスに、サイトの画面の画像を出す', async ({ page }) => {
+	await mockScreenshots(page, { width: 800, height: 600 });
+	await page.goto('/works');
+	const image = page.locator('[data-screenshot]').first();
+
+	await expect(image).toHaveAttribute('src', /e-comi\.pitolick\.com/);
+	await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(800);
+	await expect(image).toBeVisible();
+});
+
+for (const { name, size } of [
+	{ name: '撮影の準備中', size: { width: 400, height: 300 } },
+	{ name: '読み込めない', size: undefined }
+]) {
+	test(`サイトの画面の画像が${name}のときは、代わりの絵を見せる`, async ({ page }) => {
+		await mockScreenshots(page, size);
+		await page.goto('/works');
+
+		await expect(page.locator('[data-screenshot]').first()).toBeHidden();
+	});
+}
+
+test('スマホでは、ボタンがどのページでも中央にそろう', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	for (const path of ['/', '/services', '/works', '/company']) {
+		await page.goto(path);
+		const offsets = await page.locator('[data-arrow-link]').evaluateAll((links) =>
+			links.map((link) => {
+				const { left, right } = link.getBoundingClientRect();
+				return Math.abs((left + right) / 2 - document.documentElement.clientWidth / 2);
+			})
+		);
+		expect(offsets.length).toBeGreaterThan(0);
+		expect(Math.max(...offsets)).toBeLessThan(1);
+	}
 });
 
 test('旧サイトの特商法ページは、会社概要へ一時的に転送する', async ({ request }) => {
